@@ -1,0 +1,6 @@
+{
+  "name": "SHOE MAFIA",
+  "description": "Premium luxury sneaker boutique and offline POS terminal in Bilaspur, Chhattisgarh, India, featuring live synchronized stock levels, authentic releases, and smart inventory parsing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

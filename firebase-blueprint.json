@@ -1,0 +1,120 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Store shoe drop and sneaker inventory record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "brand": { "type": "string" },
+        "name": { "type": "string" },
+        "price": { "type": "number" },
+        "quantity": { "type": "number" },
+        "sku": { "type": "string" },
+        "barcode": { "type": "string" },
+        "description": { "type": "string" },
+        "images": { "type": "array" },
+        "autoHide": { "type": "boolean" }
+      },
+      "required": ["brand", "name", "price", "sku", "barcode"]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "Customer login profile locked in for 1 year maximum",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "username": { "type": "string" },
+        "password": { "type": "string" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["username", "password", "name", "createdAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order transacted on the storefront website",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "customerEmail": { "type": "string" },
+        "shippingAddress": { "type": "string" },
+        "items": { "type": "array" },
+        "total": { "type": "number" },
+        "paymentMethod": { "type": "string" },
+        "status": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["customerName", "items", "total", "status", "createdAt"]
+    },
+    "PosSale": {
+      "title": "PosSale",
+      "description": "Physical retail point of sale walk-in transactions",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "items": { "type": "array" },
+        "total": { "type": "number" },
+        "discountAmount": { "type": "number" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["items", "total", "createdAt"]
+    },
+    "Coupon": {
+      "title": "Coupon",
+      "description": "Discount vouchers for checking out",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string" },
+        "discountType": { "type": "string" },
+        "value": { "type": "number" },
+        "active": { "type": "boolean" }
+      },
+      "required": ["code", "discountType", "value"]
+    },
+    "Config": {
+      "title": "Config",
+      "description": "Storefront global identity headings and layout titles",
+      "type": "object",
+      "properties": {
+        "heroTitle": { "type": "string" },
+        "heroSubtitle": { "type": "string" },
+        "bannerImg": { "type": "string" },
+        "notificationsEnabled": { "type": "boolean" },
+        "whatsappNumber": { "type": "string" }
+      }
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": "Product",
+      "description": "Shoes database"
+    },
+    "/customers/{customerId}": {
+      "schema": "Customer",
+      "description": "Customer login registry"
+    },
+    "/orders/{orderId}": {
+      "schema": "Order",
+      "description": "Customers online orders"
+    },
+    "/posSales/{saleId}": {
+      "schema": "PosSale",
+      "description": "In-store retail walk-in registers"
+    },
+    "/coupons/{couponId}": {
+      "schema": "Coupon",
+      "description": "Store discount vouchers lookup registry"
+    },
+    "/config/main": {
+      "schema": "Config",
+      "description": "Main global storefront options"
+    }
+  }
+}

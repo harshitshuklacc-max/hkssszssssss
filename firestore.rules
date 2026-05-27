@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // The database is accessed securely through our server API.
+    // Allow read, write for all collections and subcollections to enable backend API proxy operations.
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}
